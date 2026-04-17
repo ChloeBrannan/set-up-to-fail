@@ -5,10 +5,22 @@ package org.example;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+import java.util.ArrayList;
+import java.util.Arrays;
 
 class AppTest {
     @Test void appHasAGreeting() {
         App classUnderTest = new App();
         assertNotNull(classUnderTest.getGreeting(), "app should have a greeting");
+    }
+
+    @Test void testRemoveDuplicates() {
+        DuplicateRemover remover = new DuplicateRemover();
+        ArrayList<String> input = new ArrayList<>(Arrays.asList("one", "two", "one"));
+        ArrayList<String> output = remover.removeDuplicates(input);
+
+        assertEquals(2, output.size());
+        assertTrue(output.contains("one"));
+        assertTrue(output.contains("two"));
     }
 }

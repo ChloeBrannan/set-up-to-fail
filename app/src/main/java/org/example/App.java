@@ -3,12 +3,27 @@
  */
 package org.example;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+
 public class App {
+
     public String getGreeting() {
-        return "Hello World!";
+        return "Welcome to the Duplicate Remover App";
     }
 
     public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
+        App myApp = new App();
+        System.out.println(myApp.getGreeting());
+
+        DuplicateRemover remover = new DuplicateRemover();
+
+        ArrayList<String> numbers = new ArrayList<>(Arrays.asList("one", "two", "three", "one", "two"));
+
+        System.out.println("Original: " + numbers);
+
+        ArrayList<String> result = remover.removeDuplicates(numbers);
+
+        System.out.println("Result: " + result);
     }
 }
